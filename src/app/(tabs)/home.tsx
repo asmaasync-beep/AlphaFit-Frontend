@@ -1,240 +1,306 @@
+import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import {
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 export default function HomeScreen() {
   const router = useRouter();
 
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false}>
+    <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false}>
+      {/* Header */}
+      <View style={styles.header}>
+        <TouchableOpacity>
+          <Ionicons name="menu" size={24} color="#fff" />
+        </TouchableOpacity>
+        <View style={styles.locationBadge}>
+          <Text style={styles.locationText}>🏠 HOME</Text>
+        </View>
+        <TouchableOpacity>
+          <View style={styles.avatarPlaceholder} />
+        </TouchableOpacity>
+      </View>
+
+      {/* Greeting */}
+      <View style={styles.greetingSection}>
+        <Text style={styles.greetingText}>Good Morning, Ahmed 🔥</Text>
+        <Text style={styles.subGreetingText}>Friday, May 1 · Let's crush it today!</Text>
+      </View>
+
+      {/* Today's Motive Card */}
+      <View style={styles.motiveCard}>
+        <View style={styles.badgeRow}>
+          <Ionicons name="flash" size={14} color="#10B981" />
+          <Text style={styles.badgeText}>Today's motive</Text>
+        </View>
+        <Text style={styles.motiveText}>Discipline today, strength tomorrow.</Text>
+      </View>
+
+      {/* Consistency Score Card */}
+      <View style={styles.scoreCard}>
+        <View>
+          <Text style={styles.cardLabel}>Consistency Score</Text>
+          <View style={styles.scoreRow}>
+            <Text style={styles.scoreNumber}>96</Text>
+            <Text style={styles.scorePositive}>+20% vs last week</Text>
+          </View>
+        </View>
+        <View style={styles.circularProgress}>
+          <Text style={styles.circularText}>80%</Text>
+        </View>
+      </View>
+
+      {/* Today's Plan Card */}
+      <View style={styles.planCard}>
+        <Text style={styles.cardLabel}>Today's Plan</Text>
+        <Text style={styles.planTitle}>Upper Body Strength</Text>
+        <Text style={styles.planSub}>30 min · Medium · 220 kcal</Text>
         
-        {/* Header */}
-        <View style={styles.header}>
-          <View>
-            <Text style={styles.greeting}>Welcome back 👋</Text>
-            <Text style={styles.userName}>Ahmad</Text>
-          </View>
-          <TouchableOpacity style={styles.profileBadge}>
-            <Text style={styles.profileBadgeText}>A</Text>
-          </TouchableOpacity>
+        <TouchableOpacity 
+          style={styles.workoutButton}
+          onPress={() => router.push('/(tabs)/workout' as any)}
+        >
+          <Text style={styles.workoutButtonText}>Start Workout</Text>
+        </TouchableOpacity>
+      </View>
+
+      {/* Quick Stats Section */}
+      <Text style={styles.sectionTitle}>Quick Stats</Text>
+      <View style={styles.statsGrid}>
+        <View style={styles.statBox}>
+          <Ionicons name="footsteps" size={18} color="#aaa" />
+          <Text style={styles.statValue}>6,342</Text>
+          <Text style={styles.statLabel}>Steps</Text>
         </View>
-
-        {/* Today's Stats Cards */}
-        <Text style={styles.sectionTitle}>Daily Overview</Text>
-        <View style={styles.statsGrid}>
-          <View style={styles.statCard}>
-            <Text style={styles.statEmoji}>🔥</Text>
-            <Text style={styles.statValue}>480</Text>
-            <Text style={styles.statLabel}>Kcal Burned</Text>
-          </View>
-          <View style={styles.statCard}>
-            <Text style={styles.statEmoji}>⏱️</Text>
-            <Text style={styles.statValue}>45</Text>
-            <Text style={styles.statLabel}>Active Mins</Text>
-          </View>
-          <View style={styles.statCard}>
-            <Text style={styles.statEmoji}>🏃</Text>
-            <Text style={styles.statValue}>6,200</Text>
-            <Text style={styles.statLabel}>Steps</Text>
-          </View>
+        <View style={styles.statBox}>
+          <Ionicons name="flame" size={18} color="#EF4444" />
+          <Text style={styles.statValue}>1,240</Text>
+          <Text style={styles.statLabel}>Calories</Text>
         </View>
-
-        {/* Featured Today's Workout Card */}
-        <Text style={styles.sectionTitle}>Today's Routine</Text>
-        <View style={styles.workoutCard}>
-          <View style={styles.workoutHeader}>
-            <Text style={styles.workoutTag}>RECOMMENDED</Text>
-            <Text style={styles.workoutDuration}>35 min</Text>
-          </View>
-          <Text style={styles.workoutTitle}>Full Body Starter</Text>
-          <Text style={styles.workoutSubtitle}>4 Exercises • Beginner Level</Text>
-
-          <TouchableOpacity 
-            style={styles.startWorkoutButton}
-            onPress={() => router.push('/workout')}
-              // Partner 2 ke workout flow se connect hoga
-            
-          >
-            <Text style={styles.startWorkoutButtonText}>Start Workout</Text>
-          </TouchableOpacity>
+        <View style={styles.statBox}>
+          <Ionicons name="moon" size={18} color="#F59E0B" />
+          <Text style={styles.statValue}>7.2h</Text>
+          <Text style={styles.statLabel}>Sleep</Text>
         </View>
-
-        {/* Weekly Goals Summary */}
-        <Text style={styles.sectionTitle}>Weekly Activity</Text>
-        <View style={styles.weeklyCard}>
-          <View style={styles.weeklyRow}>
-            {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((day, index) => (
-              <View key={index} style={styles.dayCol}>
-                <View style={[styles.dayBar, index < 4 && styles.activeBar]} />
-                <Text style={styles.dayText}>{day}</Text>
-              </View>
-            ))}
-          </View>
+        <View style={styles.statBox}>
+          <Ionicons name="barbell" size={18} color="#3B82F6" />
+          <Text style={styles.statValue}>72 kg</Text>
+          <Text style={styles.statLabel}>Weight</Text>
         </View>
+      </View>
 
-      </ScrollView>
-    </SafeAreaView>
+      {/* Smart Suggestions */}
+      <View style={styles.suggestionCard}>
+        <View style={styles.badgeRow}>
+          <Ionicons name="flash" size={14} color="#F59E0B" />
+          <Text style={styles.suggestionHeader}>Smart Suggestions</Text>
+        </View>
+        <Text style={styles.suggestionText}>You usually workout at 6 PM. Don't break your streak! 🔥</Text>
+        <TouchableOpacity style={styles.insightLink}>
+          <Text style={styles.insightText}>→ View all insights</Text>
+        </TouchableOpacity>
+      </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  safeArea: {
-    flex: 1,
-    backgroundColor: '#07100C',
-  },
   container: {
+    flexGrow: 1,
+    backgroundColor: '#121212',
     padding: 20,
+    paddingTop: 50,
+    paddingBottom: 40,
   },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 24,
-    marginTop: 10,
+    marginBottom: 20,
   },
-  greeting: {
-    fontSize: 14,
-    color: '#A0A0A0',
-  },
-  userName: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    color: '#FFFFFF',
-  },
-  profileBadge: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: '#121A16',
+  locationBadge: {
+    backgroundColor: '#1E2923',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 20,
     borderWidth: 1,
-    borderColor: '#20E040',
+    borderColor: '#10B981',
+  },
+  locationText: {
+    color: '#10B981',
+    fontWeight: 'bold',
+    fontSize: 12,
+  },
+  avatarPlaceholder: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: '#333',
+  },
+  greetingSection: {
+    marginBottom: 20,
+  },
+  greetingText: {
+    fontSize: 22,
+    fontWeight: 'bold',
+    color: '#fff',
+  },
+  subGreetingText: {
+    fontSize: 13,
+    color: '#888',
+    marginTop: 4,
+  },
+  motiveCard: {
+    backgroundColor: '#1A3324',
+    borderRadius: 16,
+    padding: 16,
+    marginBottom: 16,
+    borderWidth: 1,
+    borderColor: '#10B981',
+  },
+  badgeRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    marginBottom: 6,
+  },
+  badgeText: {
+    color: '#10B981',
+    fontSize: 12,
+    fontWeight: '600',
+  },
+  motiveText: {
+    color: '#fff',
+    fontSize: 15,
+    fontWeight: '500',
+  },
+  scoreCard: {
+    backgroundColor: '#1A1A1A',
+    borderRadius: 16,
+    padding: 18,
+    marginBottom: 16,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#2A2A2A',
+  },
+  cardLabel: {
+    color: '#888',
+    fontSize: 12,
+    marginBottom: 4,
+  },
+  scoreRow: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    gap: 8,
+  },
+  scoreNumber: {
+    color: '#fff',
+    fontSize: 28,
+    fontWeight: 'bold',
+  },
+  scorePositive: {
+    color: '#10B981',
+    fontSize: 11,
+    fontWeight: '600',
+  },
+  circularProgress: {
+    width: 50,
+    height: 50,
+    borderRadius: 25,
+    borderWidth: 3,
+    borderColor: '#10B981',
     justifyContent: 'center',
     alignItems: 'center',
   },
-  profileBadgeText: {
-    color: '#20E040',
+  circularText: {
+    color: '#fff',
     fontWeight: 'bold',
-    fontSize: 18,
-  },
-  sectionTitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#FFFFFF',
-    marginBottom: 12,
-    marginTop: 8,
-  },
-  statsGrid: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginBottom: 24,
-  },
-  statCard: {
-    flex: 1,
-    backgroundColor: '#121A16',
-    borderRadius: 16,
-    padding: 14,
-    marginHorizontal: 4,
-    borderWidth: 1,
-    borderColor: '#1E2D24',
-    alignItems: 'center',
-  },
-  statEmoji: {
-    fontSize: 20,
-    marginBottom: 6,
-  },
-  statValue: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#FFFFFF',
-  },
-  statLabel: {
-    fontSize: 11,
-    color: '#A0A0A0',
-    marginTop: 2,
-  },
-  workoutCard: {
-    backgroundColor: '#121A16',
-    borderRadius: 20,
-    padding: 20,
-    borderWidth: 1,
-    borderColor: '#1E2D24',
-    marginBottom: 24,
-  },
-  workoutHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 10,
-  },
-  workoutTag: {
-    color: '#20E040',
-    fontSize: 10,
-    fontWeight: 'bold',
-    letterSpacing: 1,
-  },
-  workoutDuration: {
-    color: '#A0A0A0',
     fontSize: 12,
   },
-  workoutTitle: {
-    fontSize: 22,
-    fontWeight: 'bold',
-    color: '#FFFFFF',
-    marginBottom: 4,
+  planCard: {
+    backgroundColor: '#1A3324',
+    borderRadius: 18,
+    padding: 20,
+    marginBottom: 20,
+    borderWidth: 1,
+    borderColor: '#10B981',
   },
-  workoutSubtitle: {
+  planTitle: {
+    color: '#fff',
+    fontSize: 20,
+    fontWeight: 'bold',
+    marginVertical: 4,
+  },
+  planSub: {
+    color: '#aaa',
     fontSize: 13,
-    color: '#A0A0A0',
     marginBottom: 16,
   },
-  startWorkoutButton: {
-    backgroundColor: '#20E040',
-    paddingVertical: 14,
+  workoutButton: {
+    backgroundColor: '#fff',
+    paddingVertical: 12,
     borderRadius: 12,
     alignItems: 'center',
   },
-  startWorkoutButtonText: {
-    color: '#07100C',
+  workoutButtonText: {
+    color: '#000',
+    fontWeight: 'bold',
+    fontSize: 15,
+  },
+  sectionTitle: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: 'bold',
+    marginBottom: 12,
+  },
+  statsGrid: {
+    flexDirection: 'row',
+    gap: 10,
+    marginBottom: 20,
+  },
+  statBox: {
+    flex: 1,
+    backgroundColor: '#1A1A1A',
+    borderRadius: 14,
+    padding: 12,
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#2A2A2A',
+  },
+  statValue: {
+    color: '#fff',
     fontSize: 15,
     fontWeight: 'bold',
+    marginVertical: 4,
   },
-  weeklyCard: {
-    backgroundColor: '#121A16',
+  statLabel: {
+    color: '#888',
+    fontSize: 11,
+  },
+  suggestionCard: {
+    backgroundColor: '#1A1A1A',
     borderRadius: 16,
-    padding: 18,
+    padding: 16,
     borderWidth: 1,
-    borderColor: '#1E2D24',
+    borderColor: '#2A2A2A',
   },
-  weeklyRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-end',
-    height: 80,
+  suggestionHeader: {
+    color: '#F59E0B',
+    fontSize: 12,
+    fontWeight: '600',
   },
-  dayCol: {
-    alignItems: 'center',
-    flex: 1,
+  suggestionText: {
+    color: '#ccc',
+    fontSize: 13,
+    marginVertical: 6,
   },
-  dayBar: {
-    width: 8,
-    height: 45,
-    backgroundColor: '#1E2D24',
-    borderRadius: 4,
-    marginBottom: 8,
+  insightLink: {
+    marginTop: 4,
   },
-  activeBar: {
-    backgroundColor: '#20E040',
-    height: 60,
-  },
-  dayText: {
-    color: '#A0A0A0',
+  insightText: {
+    color: '#10B981',
+    fontWeight: '600',
     fontSize: 12,
   },
 });
